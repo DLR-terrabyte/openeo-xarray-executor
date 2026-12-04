@@ -24,7 +24,7 @@ if [[ -e "$TARGET" ]]; then
     mv -f "$TARGET" "$OLD"
 fi
 
-if ch-convert --storage "$STORAGE" "$IMAGE" "$TARGET"; then
+if ch-convert --storage "$STORAGE" "$IMAGE" "$TARGET" 2> >(grep -v "Unrecognised xattr prefix system.gpfs_nfs4_acl" >&2); then
     rm -f "$OLD"
     echo "Conversion successful: $TARGET"
 else
