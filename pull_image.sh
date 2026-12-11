@@ -17,7 +17,7 @@ module use /dss/dsstbyfs01/pn56su/pn56su-dss-0020/usr/share/modules/files/
 module load charliecloud
 
 #pull the docker image from ghcr
-ch-image --storage "$STORAGE" pull "$IMAGE"
+ch-image --storage "$STORAGE" --no-cache pull "$IMAGE"
 
 # save old sqfs
 if [[ -e "$TARGET" ]]; then
